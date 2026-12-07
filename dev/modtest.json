@@ -49,6 +49,20 @@
           "scenes": "smoke"
         },
         {
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "scenes": "all"
+        },
+        {
+          "mc": "26.1.2",
+          "loader": [
+            "neoforge",
+            "forge",
+            "quilt"
+          ],
+          "scenes": "smoke"
+        },
+        {
           "mc": "26.2",
           "loader": "fabric",
           "scenes": "all"
@@ -123,6 +137,20 @@
         },
         {
           "mc": "26.3",
+          "loader": [
+            "neoforge",
+            "forge",
+            "quilt"
+          ],
+          "scenes": "smoke"
+        },
+        {
+          "mc": "26.1.2",
+          "loader": "fabric",
+          "scenes": "all"
+        },
+        {
+          "mc": "26.1.2",
           "loader": [
             "neoforge",
             "forge",

@@ -68,3 +68,14 @@ tasks.named<Jar>("jar") {
     }
     from(rootProject.file("LICENSE"))
 }
+
+// 26.1.x still has some pre-26.2 names (dev/renames.json)
+if (mc.startsWith("26.1")) {
+    extra["mcVersion"] = mc
+    apply(from = rootProject.file("../../tools/Backport/renames.gradle.kts"))
+    // 26.1's resource format is 84, below the shared pack.mcmeta's range
+    tasks.named<ProcessResources>("processResources") {
+        inputs.property("packMin", 84)
+        filesMatching("pack.mcmeta") { filter { it.replace("\"min_format\": 88", "\"min_format\": 84") } }
+    }
+}

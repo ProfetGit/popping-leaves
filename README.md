@@ -5,7 +5,7 @@
 <a href="https://ko-fi.com/profetgit"><img src="https://raw.githubusercontent.com/ProfetGit/assets/main/buttons/kofi.webp" alt="Ko-fi" width="23.96%"></a>
 </p>
 
-**Tree down. Leaves pop.** Cut a tree and its leaves follow in one fast wave: each leaf snaps out and sprays a few pixel chips, instead of lingering for a minute and vanishing one by one. A mod for Minecraft Java 26.3, 26.2, 1.21.11, 1.21.1 and 1.20.1 on Fabric, Quilt, Forge and NeoForge, with a server half and a client half; either one works alone.
+**Tree down. Leaves pop.** Cut a tree and its leaves follow in one fast wave: each leaf snaps out and sprays a few pixel chips, instead of lingering for a minute and vanishing one by one. A mod for Minecraft Java 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1 and 1.20.1 on Fabric, Quilt, Forge and NeoForge, with a server half and a client half; either one works alone.
 
 ![Features](https://raw.githubusercontent.com/ProfetGit/popping-leaves/main/docs/desc/title-features.webp)
 

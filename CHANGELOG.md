@@ -1,7 +1,8 @@
 # Changelog
 
 ## 0.2.0 — 2026-11-22
-Ports: Minecraft 26.3, 26.2, 1.21.11, 1.21.1 and 1.20.1 on Fabric, Quilt, Forge and NeoForge (NeoForge 1.20.1 runs the Forge jar).
+Ports: Minecraft 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1 and 1.20.1 on Fabric, Quilt, Forge and NeoForge (NeoForge 1.20.1 runs the Forge jar).
+Minecraft 26.1.2 added 2026-12-07, same version and behaviour.
 - Fabric API is no longer needed: the server tick, the config poll and the client tick run from mixins, so every loader shares one code path.
 - Optional on either side: a vanilla client can join a server with the mod and the other way round (Forge/NeoForge `displayTest` is set to ignore the version).
 - Before 26.3 the pop copy is drawn in vanilla's own buffers (1.21.1, 1.20.1) or its submit storage (1.21.11, 26.2) and hands over to the chunk mesh when the mesh is swapped in. Sodium and Iris on those versions are untested: the hand-off falls back to a 150 ms watchdog.
