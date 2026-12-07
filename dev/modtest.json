@@ -223,6 +223,18 @@
     }
   },
   "addons": {
+    "bop": {
+      "profile": {
+        "26.3": "/home/emppu/.cache/studio/clients/timber-bop"
+      },
+      "mods": [
+        "fabric-api-*.jar",
+        "GlitchCore-*.jar",
+        "TerraBlender-*.jar",
+        "BiomesOPlenty-*.jar"
+      ],
+      "packs": []
+    },
     "fa": {
       "profile": {
         "26.3": "Fabric 26.3"

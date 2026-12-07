@@ -4,6 +4,11 @@ import io.github.profetgit.snappyleafdecay.SnappyLeafDecay;
 import io.github.profetgit.snappyleafdecay.platform.Platform;
 import io.github.profetgit.snappyleafdecay.client.Decays;
 import io.github.profetgit.snappyleafdecay.server.DecayQueue;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
@@ -49,6 +54,7 @@ final class Scenarios {
         if (only.equals("all") || only.contains("close")) close(s);
         if (only.equals("all") || only.contains("settings")) settings(s);
         if (only.contains("other")) other(s);
+        if (only.contains("modleaves")) modleaves(s);
         if (only.equals("all") || only.contains("solo")) solo(s);
         return s;
     }
@@ -457,5 +463,65 @@ final class Scenarios {
                 if (left < n[0] * 0.8) return "only " + left + " of " + n[0] + " leaves left after the log came back";
                 return null;
             });
+    }
+
+    /** Only by name, with a tree mod added: one row per modded leaf block (support, six leaves), cut, and see which go fast. */
+    private static void modleaves(Script s) {
+        List<String> ids = new ArrayList<>(), foreign = new ArrayList<>();
+        for (Block b : BuiltInRegistries.BLOCK) {
+            String id = BuiltInRegistries.BLOCK.getKey(b).toString();
+            if (id.startsWith("minecraft:")) continue;
+            if (b instanceof LeavesBlock) ids.add(id);
+            else if (b.defaultBlockState().is(BlockTags.LEAVES)) foreign.add(id);
+        }
+        int[] base = new int[1];
+        List<String> slow = new ArrayList<>();
+        s.server(srv -> {
+            stage(srv, -22, 20, 4);
+            for (int i = 0; i < ids.size(); i++) {
+                int z = 2 * i - 20;
+                cmd(srv, "setblock 0 " + (Y + 1) + " " + z + " " + support(ids.get(i)));
+                for (int x = 1; x <= 6; x++) cmd(srv, "setblock " + x + " " + (Y + 1) + " " + z + " " + ids.get(i) + "[persistent=false,distance=" + x + "]");
+            }
+            cmd(srv, "tp @p 3.5 " + (Y + 6) + " -22 0 20");
+        }).waitTicks(100).check("modleaves_stand", mc -> {
+            SnappyLeafDecay.LOG.info("[selftest] modleaves: {} LeavesBlock types, tagged leaves outside LeavesBlock: {}", ids.size(), foreign);
+            if (ids.isEmpty() || ids.size() > 22) return "modded leaf types: " + ids.size() + " (need 1-22)";
+            List<String> bad = new ArrayList<>();
+            for (int i = 0; i < ids.size(); i++) if (row(mc, i) != 6) bad.add(ids.get(i) + " " + row(mc, i) + "/6");
+            return bad.isEmpty() ? null : "leaves gone while the log stood: " + bad;
+        }).run(mc -> {
+            base[0] = Decays.started;
+            DecayQueue.resetStats();
+        }).server(srv -> {
+            for (int i = 0; i < ids.size(); i++) cmd(srv, "setblock 0 " + (Y + 1) + " " + (2 * i - 20) + " minecraft:air");
+        }).waitTicks(120).check("modleaves_fast", mc -> {
+            for (int i = 0; i < ids.size(); i++) {
+                int left = row(mc, i);
+                SnappyLeafDecay.LOG.info("[selftest] modleaves: {} {}/6 left after the cut", ids.get(i), left);
+                if (left != 0) slow.add(ids.get(i));
+            }
+            int pops = Decays.started - base[0];
+            SnappyLeafDecay.LOG.info("[selftest] modleaves: {} removed by the queue, {} pops, slow {}", DecayQueue.removedTotal, pops, slow);
+            if (!slow.isEmpty()) return "not sped up: " + slow;
+            return pops == DecayQueue.removedTotal ? null : "pops " + pops + " of " + DecayQueue.removedTotal;
+        }).server(srv -> {
+            io.github.profetgit.snappyleafdecay.Config.server().respectRandomTickSpeed = true;
+            cmd(srv, "gamerule random_tick_speed 4000");
+        }).waitTicks(200).check("modleaves_fallback", mc -> {
+            List<String> bad = new ArrayList<>();
+            for (int i = 0; i < ids.size(); i++) if (row(mc, i) != 0) bad.add(ids.get(i) + " " + row(mc, i) + "/6");
+            return bad.isEmpty() ? null : "still there with random ticks: " + bad;
+        });
+    }
+
+    private static String support(String leaf) {
+        return leaf.equals("biomesoplenty:null_leaves") ? "biomesoplenty:null_block" : "minecraft:oak_log";
+    }
+
+    private static int row(Minecraft mc, int i) {
+        int n = 0;
+        for (int x = 1; x <= 6; x++) if (mc.level.getBlockState(new BlockPos(x, Y + 1, 2 * i - 20)).getBlock() instanceof LeavesBlock) n++;
+        return n;
     }
 }
