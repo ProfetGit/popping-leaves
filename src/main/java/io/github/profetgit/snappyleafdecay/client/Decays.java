@@ -14,6 +14,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Util;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.LeavesBlock;
+//? if <26.4
+//? if <26.4
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -248,9 +250,15 @@ public final class Decays {
             soundsUsed++;
             sounds++;
             if (soundsUsed > maxSoundsInTick) maxSoundsInTick = soundsUsed;
+            //? if >=26.4 {
+            /*var st = p.state.getSounds(level);
+            st.breakSound().ifPresent(s -> level.playLocalSound(p.pos, s.value(), SoundSource.BLOCKS, (st.volume() + 1.0f) / 2.0f * 0.5f,
+                st.pitch() * (0.72f + RANDOM.nextFloat() * 0.16f), false));
+            *///?} else {
             SoundType st = p.state.getSoundType();
             level.playLocalSound(p.pos, st.getBreakSound(), SoundSource.BLOCKS, (st.getVolume() + 1.0f) / 2.0f * 0.5f,
                 st.getPitch() * (0.72f + RANDOM.nextFloat() * 0.16f), false);
+            //?}
         }
     }
 
