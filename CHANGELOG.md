@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 — 2026-12-14
+Adds Minecraft 26.4 on Fabric, Quilt, NeoForge and Forge. Nothing else changes.
+
 ## 0.2.0 — 2026-11-22
 Ports: Minecraft 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1 and 1.20.1 on Fabric, Quilt, Forge and NeoForge (NeoForge 1.20.1 runs the Forge jar).
 Minecraft 26.1.2 added 2026-12-07, same version and behaviour.

@@ -35,6 +35,20 @@
       ],
       "jobs": [
         {
+          "mc": "26.4",
+          "loader": "fabric",
+          "scenes": "all"
+        },
+        {
+          "mc": "26.4",
+          "loader": [
+            "neoforge",
+            "forge",
+            "quilt"
+          ],
+          "scenes": "smoke"
+        },
+        {
           "mc": "26.3",
           "loader": "fabric",
           "scenes": "all"
@@ -130,6 +144,20 @@
         ":26.3-fabric:test"
       ],
       "jobs": [
+        {
+          "mc": "26.4",
+          "loader": "fabric",
+          "scenes": "all"
+        },
+        {
+          "mc": "26.4",
+          "loader": [
+            "neoforge",
+            "forge",
+            "quilt"
+          ],
+          "scenes": "smoke"
+        },
         {
           "mc": "26.3",
           "loader": "fabric",
