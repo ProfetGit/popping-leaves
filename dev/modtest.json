@@ -24,7 +24,7 @@
       "unit": [],
       "jobs": [
         {
-          "mc": "26.3",
+          "mc": "26.4.1",
           "loader": "fabric"
         }
       ]
@@ -34,6 +34,11 @@
         ":26.3-fabric:test"
       ],
       "jobs": [
+        {
+          "mc": "26.4.1",
+          "loader": "fabric",
+          "scenes": "all"
+        },
         {
           "mc": "26.4",
           "loader": "fabric",
