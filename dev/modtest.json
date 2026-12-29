@@ -40,6 +40,14 @@
           "scenes": "all"
         },
         {
+          "mc": "26.4.1",
+          "loader": [
+            "neoforge",
+            "forge"
+          ],
+          "scenes": "smoke"
+        },
+        {
           "mc": "26.4",
           "loader": "fabric",
           "scenes": "all"
